@@ -1,0 +1,76 @@
+<h2>Billing System</h2>
+
+<form method="post">
+{% csrf_token %}
+
+Customer Email:
+<input type="email" name="email"><br><br>
+
+
+<h3>Products</h3>
+
+<div id="product-container">
+
+<div>
+Product ID:
+<input type="text" name="product_id[]">
+
+Quantity:
+<input type="number" name="quantity[]">
+</div>
+
+</div>
+
+<button type="button" onclick="addProduct()">Add New</button>
+
+<br><br>
+
+
+<h3>Available Denominations in Shop</h3>
+
+500 : <input type="number" name="denom_500" value="0"><br>
+50 : <input type="number" name="denom_50" value="0"><br>
+20 : <input type="number" name="denom_20" value="0"><br>
+10 : <input type="number" name="denom_10" value="0"><br>
+5 : <input type="number" name="denom_5" value="0"><br>
+2 : <input type="number" name="denom_2" value="0"><br>
+1 : <input type="number" name="denom_1" value="0"><br>
+
+
+<br><br>
+
+Customer Paid Amount:
+<input type="number" name="paid_amount">
+
+<br><br>
+
+<button type="submit">Generate Bill</button>
+
+</form>
+
+
+<script>
+
+function addProduct(){
+
+let container=document.getElementById("product-container")
+
+let row=document.createElement("div")
+
+row.innerHTML=`
+
+<br>
+
+Product ID:
+<input type="text" name="product_id[]">
+
+Quantity:
+<input type="number" name="quantity[]">
+
+`
+
+container.appendChild(row)
+
+}
+
+</script>

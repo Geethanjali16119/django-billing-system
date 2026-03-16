@@ -1,0 +1,25 @@
+<h2>Purchase Details</h2>
+
+<p><strong>Customer:</strong> {{ purchase.customer.email }}</p>
+<p><strong>Date:</strong> {{ purchase.created_at }}</p>
+
+<table border="1">
+<tr>
+<th>Product</th>
+<th>Quantity</th>
+<th>Unit Price</th>
+<th>Tax</th>
+<th>Total</th>
+</tr>
+
+{% for item in items %}
+<tr>
+<td>{{ item.product.name }}</td>
+<td>{{ item.quantity }}</td>
+<td>{{ item.unit_price }}</td>
+<td>{{ item.tax_amount }}</td>
+<td>{{ item.total_price }}</td>
+</tr>
+{% endfor %}
+
+</table>

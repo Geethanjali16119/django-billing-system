@@ -1,0 +1,46 @@
+<h2>Customer Purchase History</h2>
+
+<form method="get">
+
+Enter Customer Email:
+
+<input type="email" name="email">
+
+<button type="submit">Search</button>
+
+</form>
+
+<br>
+
+<table border="1">
+
+<tr>
+
+<th>Purchase ID</th>
+<th>Date</th>
+<th>Net Price</th>
+<th>Details</th>
+
+</tr>
+
+{% for purchase in purchases %}
+
+<tr>
+
+<td>{{purchase.id}}</td>
+
+<td>{{purchase.created_at}}</td>
+
+<td>{{purchase.net_price}}</td>
+
+<td>
+
+<a href="/purchase/{{purchase.id}}/">View</a>
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</table>

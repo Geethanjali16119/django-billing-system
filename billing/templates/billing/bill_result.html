@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+<title>Bill Result</title>
+</head>
+
+<body>
+
+<h2>Bill Summary</h2>
+
+<table border="1">
+
+<tr>
+<th>Product</th>
+<th>Quantity</th>
+<th>Unit Price</th>
+<th>Tax</th>
+<th>Total</th>
+</tr>
+
+{% for item in items %}
+
+<tr>
+<td>{{item.product}}</td>
+<td>{{item.quantity}}</td>
+<td>{{item.unit_price}}</td>
+<td>{{item.tax}}</td>
+<td>{{item.total}}</td>
+</tr>
+
+{% endfor %}
+
+</table>
+
+<br>
+
+<h3>Total Without Tax: {{subtotal}}</h3>
+<h3>Total Tax: {{tax}}</h3>
+<h3>Net Price: {{net}}</h3>
+
+<br>
+
+<h3>Customer Balance: {{balance}}</h3>
+
+<h3>Return Denominations</h3>
+
+<ul>
+
+{% for key,value in denoms.items %}
+
+<li>{{key}} : {{value}}</li>
+
+{% endfor %}
+
+</ul>
+
+</body>
+</html>
